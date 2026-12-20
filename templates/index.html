@@ -14,26 +14,28 @@ __CANONICAL__
 <meta property="og:title" content="Mejores películas hoy en la tele · Argentina">
 <meta property="og:description" content="__DESCRIPCION__">
 <script type="application/ld+json">__JSONLD__</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <style>
 /*__CSS__*/
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>En la <span>tele</span></h1><small id="gen"></small></div>
-  <nav class="secs" id="secs"></nav>
-  <nav class="dias" id="dias"></nav>
-  <div class="barra">
-    <div class="seg solo-pelis" id="vista">
-      <button data-v="todas">Todas</button><button data-v="rutina">Rutina</button>
-    </div>
-    <select id="orden" class="solo-pelis" aria-label="Ordenar">
-      <option value="puntaje">Mejor puntaje</option>
-      <option value="hora">Por horario</option>
-      <option value="canal">Por canal</option>
-    </select>
-    <input type="search" id="q" class="buscar" placeholder="Buscar…" aria-label="Buscar">
-    <button class="filtro-btn" id="fbtn">Filtros</button>
+ <div class="wrap">
+  <div class="top">
+    <h1><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M12 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect y="7" width="36" height="25" rx="7" fill="currentColor"/><path d="M14 13l11 6.5L14 26Z" fill="#121215"/></svg>En la <span>tele</span></h1>
+    <nav class="secs" id="secs" aria-label="Secciones"></nav>
+    <label class="buscador">
+      <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="q" class="buscar" placeholder="Buscar…" aria-label="Buscar">
+    </label>
+  </div>
+  <div class="calendario">
+    <nav class="dias" id="dias" aria-label="Días"></nav>
+    <button class="filtro-btn" id="fbtn" aria-controls="filtros" aria-expanded="false" aria-label="Filtros">
+      <svg viewBox="0 0 24 24"><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>Filtros</span>
+    </button>
   </div>
   <div class="filtros" id="filtros">
     <div class="fila solo-pelis"><label for="min">Puntaje mínimo</label><input type="range" id="min" min="0" max="9" step="0.5"><output id="minv"></output></div>
@@ -42,20 +44,46 @@ __CANONICAL__
     </div>
     <div class="canales" id="canales"></div>
   </div>
+ </div>
 </header>
+<div class="wrap">
+  <section id="destacada" hidden></section>
+  <section id="directo" hidden>
+    <div class="titular"><h2>Ahora en vivo</h2>
+      <div id="flechas"><button aria-label="Anterior">‹</button><button aria-label="Siguiente">›</button></div>
+    </div>
+    <div id="carril"></div>
+  </section>
+  <div class="barra">
+    <h2 id="titulo">Cartelera</h2><span id="cuenta"></span>
+    <div class="seg solo-pelis" id="vista">
+      <button data-v="todas">Todas</button><button data-v="rutina">Rutina</button>
+    </div>
+    <select id="orden" class="solo-pelis" aria-label="Ordenar">
+      <option value="puntaje">Mejor puntaje</option>
+      <option value="hora">Por horario</option>
+      <option value="canal">Por canal</option>
+    </select>
+  </div>
+<main id="lista">__ESTATICO__</main>
+<dialog id="detalle" aria-labelledby="nombrePeli">
+  <form method="dialog"><button aria-label="Cerrar">×</button></form>
+  <div id="ficha"></div>
+</dialog>
+<footer class="nota">
+  <small id="gen"></small>
 <section class="intro solo-pelis">
   <h2>Qué películas buenas dan hoy en el cable</h2>
   <p>__INTRO__</p>
 </section>
-<div class="cuenta" id="cuenta"></div>
-<main id="lista">__ESTATICO__</main>
-<footer class="nota">
+
   <p>Tocá un programa para ver de qué trata. Se actualiza automáticamente todos los días.</p>
   <p>Horarios: <a href="https://mi.tv/ar" rel="nofollow">mi.tv</a> · Puntajes: IMDb (vía mi.tv) y
     <a href="https://www.themoviedb.org" rel="nofollow">TMDB</a>.<br>
     Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB.</p>
   <p>Proyecto personal sin fines comerciales.</p>
 </footer>
+</div>
 
 <script>
 /*__RUTINA__*/
